@@ -10,6 +10,7 @@ BOOKMARKS="$HOME/Library/Application Support/Vivaldi/Default/Bookmarks"
 OUT="$HOME/Music/bookmarks-downloads"
 STATE_DIR="$HOME/Library/Application Support/music-bookmarks"
 DOWNLOADED_LOG="$STATE_DIR/downloaded.tsv"
+KEEP_LOCAL="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)/keep-local.txt"
 mkdir -p "$OUT" "$STATE_DIR"
 touch "$DOWNLOADED_LOG"
 cd "$OUT"
@@ -53,6 +54,11 @@ for url in "${urls[@]}"; do
 
   if [[ -z "$vid" ]]; then
     echo "  skip (no video id parsed)"
+    continue
+  fi
+
+  if grep -q "^${vid}	" "$KEEP_LOCAL" 2>/dev/null; then
+    echo "  skip (keep-local.txt: local copy is the keeper)"
     continue
   fi
 

@@ -1,0 +1,2 @@
+# YouTube video IDs the weekly job must never download; the local copy is the keeper.
+YGTieDdk7G8	Marc Rebillet - Sway in the morning (local copy has corrected audio)
